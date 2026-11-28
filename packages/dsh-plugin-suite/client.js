@@ -1576,7 +1576,14 @@ function selectorFor(labels) {
       + ' stroke-linecap="round" stroke-linejoin="round"></path></svg>'
 
     const CSS = [
-      '.psx-archive-slot{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:center;overflow:hidden;}',
+      // Sized, not stretched: the toolbar already has one flexible child (the
+      // search slot, `flex:1; margin-left:auto`). A second `flex:1` here split
+      // the leftover space by ratio, so every sidebar width change (drag,
+      // search expand, window resize) re-dealt the gaps and the button drifted
+      // away from the "Workspaces" label. `flex:none` keeps it at its own 28px
+      // and `order:-1` pins it left of the search slot regardless of where the
+      // shell puts the search node in DOM order.
+      '.psx-archive-slot{flex:none;order:-1;min-width:0;display:flex;justify-content:flex-end;align-items:center;overflow:hidden;}',
       '.psx-archive-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;',
       'padding:0;border:0;border-radius:6px;background:transparent;flex:none;cursor:pointer;',
       'color:var(--dsw-alias-label-tertiary,#8b8b8b);transition:background .12s ease,color .12s ease;}',
